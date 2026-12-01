@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8eee8">
+<title>A Little Letter for Joshua</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap');
+
+:root {
+  --cream: #fff8f0;
+  --rose: #d99a9e;
+  --deep: #79565b;
+  --pink: #f1d6d5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #fffaf5, #f5e2e2, #f4e8dc);
+  color: var(--deep);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+button { font: inherit; }
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 36px 18px;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 540px;
+  text-align: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: #b78d8d;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(32px, 8vw, 48px);
+  margin: 15px 0 8px;
+}
+
+.intro {
+  font-size: 14px;
+  color: #987b78;
+  margin-bottom: 35px;
+}
+
+/* ENVELOPE */
+
+.scene {
+  perspective: 1000px;
+  height: 225px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 15px 0 10px;
+}
+
+.envelope {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 20px 25px #9b70702b);
+  transition: transform .4s ease;
+}
+
+.envelope:hover { transform: translateY(-4px); }
+
+.base {
+  position: absolute;
+  inset: 0;
+  background: #e9c4c3;
+  border-radius: 5px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.base::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-left: 140px solid #f0d1ce;
+  border-right: 140px solid #ddb5b5;
+  border-bottom: 180px solid transparent;
+  z-index: 2;
+}
+
+.base::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-bottom: 110px solid #dcaeb0;
+  z-index: 3;
+}
+
+.paper {
+  position: absolute;
+  width: 250px;
+  height: 155px;
+  left: 15px;
+  bottom: 8px;
+  background: #fffdf8;
+  border-radius: 4px;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 1.3s cubic-bezier(.2,.8,.2,1);
+}
+
+.paper span {
+  font-family: 'Allura', cursive;
+  font-size: 35px;
+  color: #bd898b;
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #d5a5a8;
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  transform-origin: top;
+  transition: transform .85s ease;
+  z-index: 5;
+}
+
+.seal {
+  position: absolute;
+  top: 70px;
+  left: 115px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #a96e77;
+  color: #fff5ed;
+  font-size: 22px;
+  z-index: 6;
+  transition: opacity .4s;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope.open .paper {
+  transform: translateY(-125px);
+  z-index: 7;
+}
+
+.envelope.open .seal { opacity: 0; }
+
+.envelope:focus-visible {
+  outline: 3px solid #ad777d;
+  outline-offset: 8px;
+  border-radius: 8px;
+}
+
+/* LETTER */
+
+.letter {
+  display: none;
+  background: rgba(255, 252, 247, .94);
+  border: 1px solid #f0dedd;
+  border-radius: 18px;
+  padding: 32px 26px;
+  margin: 20px auto;
+  text-align: left;
+  box-shadow: 0 20px 60px #a17c7c15;
+}
+
+.letter.visible {
+  display: block;
+  animation: rise .9s ease both;
+}
+
+.letter h2 {
+  font-family: 'Allura', cursive;
+  font-weight: normal;
+  font-size: 39px;
+  color: #bd858a;
+  text-align: center;
+  margin: 0 0 22px;
+}
+
+.message {
+  font-size: 15px;
+  line-height: 2;
+  color: #715c58;
+  white-space: pre-wrap;
+  min-height: 100px;
+}
+
+.signature {
+  font-family: 'Allura', cursive;
+  font-size: 31px;
+  color: #b77b83;
+  text-align: right;
+  margin-top: 20px;
+  opacity: 0;
+  transition: opacity .8s;
+}
+
+.signature.show { opacity: 1; }
+
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.btn {
+  padding: 12px 19px;
+  border: 1px solid #e4c5c6;
+  border-radius: 30px;
+  background: #fff9f4;
+  color: #876468;
+  cursor: pointer;
+  transition: .25s;
+  font-size: 13px;
+}
+
+.btn.primary {
+  background: #b77d83;
+  color: white;
+  border-color: #b77d83;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px #b98c8c20;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #a96e77;
+  outline-offset: 3px;
+}
+
+.footer {
+  margin-top: 32px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #b0938f;
+}
+
+/* FLOATING DECOR */
+
+.float {
+  position: fixed;
+  bottom: -35px;
+  pointer-events: none;
+  z-index: -1;
+  animation: drift linear forwards;
+  opacity: 0;
+}
+
+@keyframes drift {
+  10% { opacity: .55; }
+  100% {
+    transform: translateY(-110vh) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 420px) {
+  .letter { padding: 25px 20px; }
+  .message { font-size: 14px; }
+  .envelope { transform: scale(.92); }
+  .envelope:hover { transform: scale(.92) translateY(-3px); }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+  <div class="wrapper">
+
+    <div class="eyebrow">A little appreciation letter</div>
+
+    <h1>Hey, Joshua 🤍</h1>
+
+    <p class="intro">Someone has a little something for you...</p>
+
+    <div class="scene">
+      <button class="envelope" id="envelope"
+        aria-label="Open Joshua's letter"
+        onclick="openLetter()">
+        <div class="paper"><span>For you ♡</span></div>
+        <div class="base"></div>
+        <div class="flap"></div>
+        <div class="seal">♥</div>
+      </button>
+    </div>
+
+    <button class="btn primary" id="openBtn" onclick="openLetter()">
+      Open your letter 💌
+    </button>
+
+    <article class="letter" id="letter" aria-live="polite">
+      <h2>Dear Joshua,</h2>
+
+      <div class="message" id="message"></div>
+
+      <div class="signature" id="signature">
+        From God'stime, with love ♡
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="skipBtn" onclick="showFullMessage()">
+          Skip typing
+        </button>
+
+        <button class="btn" onclick="replayLetter()">
+          Read again ↻
+        </button>
+
+        <button class="btn" id="musicBtn" onclick="toggleMusic()">
+          ♫ Play soft music
+        </button>
+      </div>
+    </article>
+
+    <div class="footer">
+      MADE WITH LOVE, GRATITUDE & A LITTLE BIT OF CODE ✨
+    </div>
+  </div>
+</main>
+
+<script>
+const letterText = `First of all... Joshua, thank you for the money you sent today 😂🤍
+
+I won't lie, that surprise entered my heart and my pocket at the same time. You really made my day!
+
+But honestly, it's not just about the money. I appreciate you for being a good senior, for sharing your coding knowledge with me, and for the encouragement you give along the way.
+
+I'm still learning, still making mistakes, and sometimes coding looks like it wants to finish me 😭😂 — but having someone willing to teach and share makes the journey feel easier.
+
+So I decided to use the little coding I know to create something for you.
+
+This website may not be worth the money you sent (please don't ask for a refund 😂), but it comes with genuine appreciation and a grateful heart.
+
+Thank you for being you, Joshua. You're appreciated more than this little website can explain.`;
+
+let typingTimer = null;
+let charIndex = 0;
+let isOpen = false;
+let audioContext = null;
+let musicPlaying = false;
+let musicNodes = [];
+
+const envelope = document.getElementById('envelope');
+const letter = document.getElementById('letter');
+const message = document.getElementById('message');
+const signature = document.getElementById('signature');
+const skipBtn = document.getElementById('skipBtn');
+const openBtn = document.getElementById('openBtn');
+
+function openLetter() {
+  if (isOpen) return;
+  isOpen = true;
+
+  envelope.classList.add('open');
+  openBtn.style.display = 'none';
+
+  setTimeout(() => {
+    letter.classList.add('visible');
+    startTyping();
+  }, 1000);
+
+  startFloating();
+}
+
+function startTyping() {
+  clearTimeout(typingTimer);
+  charIndex = 0;
+  message.textContent = '';
+  signature.classList.remove('show');
+  skipBtn.style.display = 'inline-block';
+
+  function type() {
+    if (charIndex >= letterText.length) {
+      finishTyping();
+      return;
+    }
+
+    message.textContent += letterText.charAt(charIndex);
+    charIndex++;
+
+    // Slightly slower at punctuation for a natural writing rhythm
+    let delay = 27;
+    if (/[.,!?]/.test(letterText.charAt(charIndex - 1))) delay = 240;
+    if (letterText.charAt(charIndex - 1) === '\n') delay = 180;
+
+    typingTimer = setTimeout(type, delay);
+  }
+
+  type();
+}
+
+function showFullMessage() {
+  clearTimeout(typingTimer);
+  message.textContent = letterText;
+  finishTyping();
+}
+
+function finishTyping() {
+  clearTimeout(typingTimer);
+  signature.classList.add('show');
+  skipBtn.style.display = 'none';
+}
+
+function replayLetter() {
+  clearTimeout(typingTimer);
+  isOpen = false;
+  envelope.classList.remove('open');
+  letter.classList.remove('visible');
+  signature.classList.remove('show');
+  message.textContent = '';
+  openBtn.style.display = 'inline-block';
+
+  if (musicPlaying) stopMusic();
+
+  setTimeout(() => {
+    envelope.focus();
+  }, 400);
+}
+
+/* Floating hearts & sparkles */
+let floatStarted = false;
+
+function startFloating() {
+  if (floatStarted) return;
+  floatStarted = true;
+
+  setInterval(() => {
+    const item = document.createElement('div');
+    item.className = 'float';
+    item.textContent = ['♡', '✦', '♥', '✧', '✨'][
+      Math.floor(Math.random() * 5)
+    ];
+
+    item.style.left = Math.random() * 100 + 'vw';
+    item.style.fontSize = (14 + Math.random() * 15) + 'px';
+    item.style.animationDuration = (6 + Math.random() * 5) + 's';
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 11000);
+  }, 800);
+}
+
+/* Optional original generated gentle tones, no audio file needed */
+function toggleMusic() {
+  if (musicPlaying) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+}
+
+function startMusic() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) {
+      document.getElementById('musicBtn').textContent = 'Audio unavailable';
+      return;
+    }
+
+    audioContext = new AudioCtx();
+    if (audioContext.state === 'suspended') audioContext.resume();
+
+    // Soft two-note ambience made from simple oscillators
+    const notes = [261.63, 329.63];
+    musicNodes = [];
+
+    notes.forEach((freq, index) => {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+
+      gain.gain.value = 0.025;
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.start();
+
+      musicNodes.push({osc, gain});
+    });
+
+    musicPlaying = true;
+    document.getElementById('musicBtn').textContent = '♫ Stop music';
+  } catch (error) {
+    document.getElementById('musicBtn').textContent = 'Audio unavailable';
+  }
+}
+
+function stopMusic() {
+  musicNodes.forEach(node => {
+    try {
+      node.osc.stop();
+    } catch (error) {}
+  });
+
+  musicNodes = [];
+
+  if (audioContext) {
+    audioContext.close();
+    audioContext = null;
+  }
+
+  musicPlaying = false;
+  document.getElementById('musicBtn').textContent = '♫ Play soft music';
+}
+
+// Escape key can reveal the whole letter while typing
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && charIndex < letterText.length && isOpen) {
+    showFullMessage();
+  }
+});
+</script>
+
+</body>
+</html>
